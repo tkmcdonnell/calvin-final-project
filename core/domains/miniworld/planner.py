@@ -144,7 +144,7 @@ class MiniWorldPlanner:
 
         self.grid_cost, self.best_trans, _ = self.gridmap_planner.get_transition_tree(self.target_index,
                                                                                       is_root_target=True)
-        costs = np.ones(meta.map_res, dtype=np.float) * np.array(list(self.grid_cost.values())).max() + 1
+        costs = np.ones(meta.map_res, dtype=float) * np.array(list(self.grid_cost.values())).max() + 1
         for state, cost in self.grid_cost.items():
             costs[state] = cost
         self.costs = costs

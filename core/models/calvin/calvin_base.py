@@ -1,6 +1,7 @@
 import torch
 
 from core.models.vin.vin_base import VINBase
+from core.utils.uncertainty_utils import calvin_uncertainty_maps
 
 
 class CALVINBase(VINBase):
@@ -60,6 +61,7 @@ class CALVINBase(VINBase):
         results = {"q": q, "v": v, "prev_v": prev_v if prev_v is not None else torch.zeros_like(v),
                 "r_sa": r, "r": r[:, self.actions.done_index],
                 "aa": aa, "aa_logit": aa_logit, "aa_thresh": aa_thresh, "mm": motion_model}
+        results.update(calvin_uncertainty_maps(aa, q))
         if free is not None:
             results['free'] = free
         if free_logit is not None:

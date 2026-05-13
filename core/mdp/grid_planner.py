@@ -13,10 +13,10 @@ class GridPlanner(Planner):
     def get_values_and_best_actions(self, target):
         meta = self.meta
         cost, best_trans, _ = self.get_transition_tree(target, is_root_target=True)
-        values = np.ones(meta.state_shape, dtype=np.float) * -np.inf
-        counts = np.zeros(meta.state_shape, dtype=np.int)
+        values = np.ones(meta.state_shape, dtype=float) * -np.inf
+        counts = np.zeros(meta.state_shape, dtype=int)
         best_actions = np.zeros((len(meta.actions), *meta.state_shape), dtype=bool)
-        motion = np.zeros((len(meta.actions), len(meta.state_shape) + 1, *meta.state_shape), dtype=np.int)
+        motion = np.zeros((len(meta.actions), len(meta.state_shape) + 1, *meta.state_shape), dtype=int)
         for state in self.states:
             state_index = meta.state_to_index(state)
             values[state_index] = - cost[state]

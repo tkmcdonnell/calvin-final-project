@@ -1,0 +1,1 @@
+{"epoch": 27, "train_loss": 1.7808134354049374, "val_loss": 1.7930993815011615, "eval_success": 0.85, "eval_in_progress": 0.0, "eval_invalid_action": 0.01, "eval_repeat": 0.14, "eval_false_complete": 0.0, "eval_max_step_exceeded": 0.0, "eval_acc": 0.85, "eval_spl": 0.4659072944048544, "train_dur": 58.18855953216553, "rollout_dur": 0, "eval_dur": 26.83373236656189}
